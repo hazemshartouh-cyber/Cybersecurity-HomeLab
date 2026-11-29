@@ -1,17 +1,22 @@
-# Cybersecurity Home Lab
+# Cybersecurity HomeLab
 
-A personal virtual lab built on <VirtualBox> to practice vulnerability and penetration testing
+A personal homelab built with VirtualBox to practice penetration testing and vulnerability assessment using Kali Linux and Metasploitable.
 
+## Lab Setup
 
-TOOLS USED :
-KALI LINUX
-METASPLOITABLE 2 
-WINDOWS 8 SERVER AS METASPOITABLE 3
+| Machine | Role | IP Address |
+| :--- | :--- | :--- |
+| **Kali Linux** | Attacker | `172.30.1.20` |
+| **Metasploitable 2** | Target 1 | `172.30.1.21` |
+| **Metasploitable 3** | Target 2 | `172.30.1.22` |
 
+### Kali Setup
+![KaliAdapter1](screenshots/NetworkSetup/KaliAdapter1.png)
 
-NETOWRKs :
-USED Vboxmange add dhcp server TO CREAT :
-1-Vunlabs : 172.30.1.0/24 
-2-HiddenVunlabs : 10.205.1.0/24
+![KaliAdapter2](screenshots/NetworkSetup/KaliAdapter2.png)
 
+### Metasploitable2 Setup
+![Metasploitable2](screenshots/NetworkSetup/Metasploitable2.png)
 
+### Metasploitable3-win2k8 Setup
+![Metasploitable3-win2k8](screenshots/NetworkSetup/Metasploitable3-win2k8.png)
