@@ -10,6 +10,18 @@ A personal homelab built with VirtualBox to practice penetration testing and vul
 | **Metasploitable 2** | Target 1 | `172.30.1.21` |
 | **Metasploitable 3** | Target 2 | `172.30.1.22` |
 
+## Goals
+- Build and configure an isolated virtual network for safe security testing.
+- Practice network enumeration and host discovery using tools like Nmap.
+- Identify and exploit common vulnerabilities on Linux and Windows targets.
+- Document commands, scan results, and explanations clearly for future reference.
+
+
+
+## Disclaimer
+All techniques, commands, and testing documented in this repository were performed strictly in a private, isolated home lab for educational purposes only.
+
+
 ### Kali Setup
 ![KaliAdapter1](screenshots/NetworkSetup/KaliAdapter1.png)
 
