@@ -32,3 +32,6 @@ All techniques, commands, and testing documented in this repository were perform
 
 ### Metasploitable3-win2k8 Setup
 ![Metasploitable3-win2k8](screenshots/NetworkSetup/Metasploitable3-win2k8.png)
+
+## Labs & Walkthroughs
+- [01 - Network Enumeration (Nmap)](labs/01-nmap-enumeration.md)
