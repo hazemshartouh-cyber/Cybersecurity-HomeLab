@@ -37,4 +37,4 @@ nmap -sV -sC 172.30.1.21 -oN metasploitable2-nmap.txt
 - **`-oN metasploitable2-nmap.txt`**: Saves the scan output in normal text format for documentation and later review.
 
 ### Result
-- Full scan output: [metasploitable2-nmap.txt](../scans/metasploitable2-nmap.txt)
+- Full scan output: [metasploitable2-nmap.txt](../NmapScans/scans.txt)
