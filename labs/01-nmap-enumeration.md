@@ -20,3 +20,21 @@ nmap -sn 172.30.1.20/24
 ### Explanation
 - **`ifconfig`**: Checks the network interfaces on Kali Linux to confirm the assigned IP addresses (`eth0` for internet access, and `eth1` at `172.30.1.20` for the isolated lab subnet).
 - **`nmap -sn 172.30.1.20/24`**: Performs a Ping Sweep across the `172.30.1.0/24` subnet to discover active hosts without scanning their open ports.
+
+
+---
+
+## 2. Service & Script Enumeration (Metasploitable 2)
+
+### Command
+```bash
+nmap -sV -sC 172.30.1.21 -oN metasploitable2-nmap.txt
+```
+
+### Explanation
+- **`-sV`**: Probes open ports to determine the running services and their exact version numbers.
+- **`-sC`**: Runs Nmap's default set of safe discovery and vulnerability scripts against the detected services.
+- **`-oN metasploitable2-nmap.txt`**: Saves the scan output in normal text format for documentation and later review.
+
+### Result
+- Full scan output: [metasploitable2-nmap.txt](../scans/metasploitable2-nmap.txt)
