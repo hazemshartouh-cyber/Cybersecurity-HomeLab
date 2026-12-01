@@ -1,37 +1,49 @@
 # Cybersecurity HomeLab
 
-A personal homelab built with VirtualBox to practice penetration testing and vulnerability assessment using Kali Linux and Metasploitable.
+A personal penetration testing and vulnerability assessment home lab built with **VirtualBox**, featuring an isolated virtual network with **Kali Linux** and vulnerable Linux/Windows targets (**Metasploitable 2 & 3**).
 
-## Lab Setup
+## Lab Architecture & Setup
 
-| Machine | Role | IP Address |
-| :--- | :--- | :--- |
-| **Kali Linux** | Attacker | `172.30.1.20` |
-| **Metasploitable 2** | Target 1 | `172.30.1.21` |
-| **Metasploitable 3** | Target 2 | `172.30.1.22` |
+All target machines are isolated on a VirtualBox **Internal Network** (`172.30.1.0/24`) with no direct internet access. Kali Linux uses two adapters: `eth0` (Bridged) for internet/updates and `eth1` (Internal Network) to interact with the targets.
+
+| Machine | OS | Role | IP Address | Network Mode |
+| :--- | :--- | :--- | :--- | :--- |
+| **Kali Linux** | Linux | Attacker | `172.30.1.20` | Bridged + Internal Network |
+| **Metasploitable 2** | Ubuntu Linux | Target 1 | `172.30.1.21` | Internal Network |
+| **Metasploitable 3** | Windows Server 2008 R2 | Target 2 | `172.30.1.22` | Internal Network |
+
+<details>
+<summary><strong>Click to view VirtualBox Network Adapter Configurations</strong></summary>
+
+### Kali Linux (Adapter 1 - Bridged & Adapter 2 - Internal)
+![KaliAdapter1](screenshots/NetworkSetup/KaliAdapter1.png)
+![KaliAdapter2](screenshots/NetworkSetup/KaliAdapter2.png)
+
+### Metasploitable 2 (Internal Network)
+![Metasploitable2](screenshots/NetworkSetup/Metasploitable2.png)
+
+### Metasploitable 3 - Windows Server 2008 (Internal Network)
+![Metasploitable3-win2k8](screenshots/NetworkSetup/Metasploitable3-win2k8.png)
+
+</details>
+
+---
+
+## Labs & Walkthroughs
+
+| # | Topic | Target(s) | Status |
+| :--- | :--- | :--- | :--- |
+| 01 | [Network Enumeration (Nmap)](labs/01-nmap-enumeration.md) | Metasploitable 2 & 3 | Completed |
+
+---
 
 ## Goals
-- Build and configure an isolated virtual network for safe security testing.
-- Practice network enumeration and host discovery using tools like Nmap.
-- Identify and exploit common vulnerabilities on Linux and Windows targets.
-- Document commands, scan results, and explanations clearly for future reference.
+- Build and maintain an isolated virtual network for safe offensive security practice.
+- Practice reconnaissance, host discovery, and service enumeration using tools like Nmap and Metasploit.
+- Identify, analyze, and exploit common vulnerabilities on both Linux and Windows environments.
+- Document commands, troubleshooting steps, and findings clearly for reference.
 
-
+---
 
 ## Disclaimer
 All techniques, commands, and testing documented in this repository were performed strictly in a private, isolated home lab for educational purposes only.
-
-
-### Kali Setup
-![KaliAdapter1](screenshots/NetworkSetup/KaliAdapter1.png)
-
-![KaliAdapter2](screenshots/NetworkSetup/KaliAdapter2.png)
-
-### Metasploitable2 Setup
-![Metasploitable2](screenshots/NetworkSetup/Metasploitable2.png)
-
-### Metasploitable3-win2k8 Setup
-![Metasploitable3-win2k8](screenshots/NetworkSetup/Metasploitable3-win2k8.png)
-
-## Labs & Walkthroughs
-- [01 - Network Enumeration (Nmap)](labs/01-nmap-enumeration.md)
