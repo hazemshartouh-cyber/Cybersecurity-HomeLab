@@ -59,7 +59,7 @@ sudo msfdb init
 After restarting `msfconsole -q`, `db_nmap 172.30.1.21` ran successfully and discovered 23 open TCP ports on Metasploitable 2.
 
 ### Result
-![Metasploit db_nmap Scan](../screenshots/NmapScans/dpnmap.png)
+![Metasploit db_nmap Scan](../screenshots/NmapScans/dbnmap.png)
 
 ### Explanation
 - **`msfconsole -q`**: Launches the Metasploit Framework console in quiet mode (hides the startup banner).
