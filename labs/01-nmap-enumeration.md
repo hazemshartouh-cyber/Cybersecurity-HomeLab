@@ -94,3 +94,64 @@ db_nmap -sS -O -Pn -sV 172.30.1.21,22
 - **`-Pn` (No Ping):** Skips host discovery and treats targets as online (useful when firewalls block ICMP ping requests).
 - **`-sV` (Version Detection):** Probes open ports to identify exact service names and version numbers.
 - **`172.30.1.21,22`:** Targets both `172.30.1.21` and `172.30.1.22` in a single command and saves all results to the Metasploit database.
+
+---
+
+## 5. Full TCP Port Scan (`-p-`)
+
+The default Nmap scan only checks the top 1,000 most common ports. Running a full 65,535-port scan revealed additional services running on non-standard high ports.
+
+### Commands
+```bash
+nmap -p- -T4 172.30.1.21 -oN scans/m2-all-ports.txt
+nmap -p- -T4 172.30.1.22 -oN scans/m3-all-ports.txt
+```
+
+### Results
+- **Metasploitable 2 (`172.30.1.21`):** [Full TCP Scan Output](../scans/m2-all-ports.txt) — **30 open TCP ports** (7 additional ports discovered beyond the top 1,000).
+  - **Notable Newly Discovered Ports:** `3632/tcp` (`distccd`), `6697/tcp` (`ircs-u`), `8787/tcp` (`msgsrvr` / Ruby DRb), and high RPC ports (`34852`, `39118`, `53010`, `57159`).
+- **Metasploitable 3 (`172.30.1.22`):** [Full TCP Scan Output](../scans/m3-all-ports.txt) — **36 open TCP ports**.
+  - **Notable Ports:** `3389/tcp` (RDP), `4848/tcp` (GlassFish Admin), `5985/tcp` & `47001/tcp` (WinRM), `8080/tcp` (HTTP Proxy), `8282`–`8686/tcp` (web/JMX services), `9200/tcp` (Elasticsearch), and Windows ephemeral RPC ports (`49152`–`49248`).
+
+### Explanation
+- **`-p-`**: Scans all 65,535 TCP ports instead of only the default 1,000.
+- **`-T4`**: Uses an aggressive timing template to speed up the scan on a fast, local virtual network.
+
+
+---
+
+## 6. UDP Port Enumeration (Metasploitable 2)
+
+UDP services are often overlooked during reconnaissance, so a targeted scan of the top 20 UDP ports was performed.
+
+### Command
+```bash
+sudo nmap -sU --top-ports 20 172.30.1.21 -oN scans/ms2-udp.txt
+```
+
+### Result
+- **Metasploitable 2 UDP Scan:** [UDP Top 20 Output](../scans/ms2-udp.txt)
+- **Open / Open|Filtered Ports:**
+  - `53/udp` (`domain` — Open)
+  - `137/udp` (`netbios-ns` — Open)
+  - `68/udp` (`dhcpc`), `69/udp` (`tftp`), `138/udp` (`netbios-dgm`) — `open|filtered`
+
+### Explanation
+- **`-sU`**: Performs a UDP scan (requires root privileges via `sudo`).
+- **`--top-ports 20`**: Limits the scan to the 20 most common UDP ports since full UDP scans are very slow.
+
+---
+
+## 7. Attack Surface Analysis & Next Steps
+
+Based on the enumeration results across both targets, the highest-priority entry points for vulnerability assessment and exploitation are:
+
+| Target | Port / Service | Security Relevance |
+| :--- | :--- | :--- |
+| **Metasploitable 2** | `1524/tcp` (ingreslock) | Exposed root bindshell requiring no authentication (immediate manual exploitation). |
+| **Metasploitable 2** | `21/tcp` (`vsftpd 2.3.4`) & `445/tcp` (`Samba 3.0.20`) | Known critical Remote Code Execution (RCE) vulnerabilities and anonymous FTP access. |
+| **Metasploitable 2** | `3632/tcp` (`distccd`) & `8787/tcp` | Newly discovered high-port services commonly vulnerable to remote command execution. |
+| **Metasploitable 3** | `9200/tcp` (Elasticsearch) & `4848/tcp` (GlassFish) | High-value Windows application services frequently vulnerable to RCE and authentication bypass. |
+| **Metasploitable 3** | `445/tcp` (SMB) & `5985/tcp` (WinRM) | Key Windows lateral movement and remote administration services to enumerate further. |
+
+**Next Step:** Proceed to **Lab 02 (Vulnerability Assessment & Web/SMB Enumeration)** using Nmap NSE `vuln` scripts, `searchsploit`, `nikto`, `gobuster`, and `enum4linux` to validate these attack paths.
