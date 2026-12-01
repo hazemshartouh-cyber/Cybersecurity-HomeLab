@@ -65,3 +65,33 @@ After restarting `msfconsole -q`, `db_nmap 172.30.1.21` ran successfully and dis
 ### Explanation
 - **`msfconsole -q`**: Launches the Metasploit Framework console in quiet mode (hides the startup banner).
 - **`db_nmap 172.30.1.21`**: Runs an Nmap scan directly from Metasploit and automatically saves the discovered hosts, open ports, and services into the Metasploit database for easy tracking during exploitation.
+
+
+---
+
+## 4. Stealth SYN, OS, and Version Scan (Both Targets)
+
+### Command
+```bash
+db_nmap -sS -O -Pn -sV 172.30.1.21,22
+```
+
+### Result
+![SYN Scan Part 1](../screenshots/NmapScans/syn-scan-1.png)
+
+![SYN Scan Part 2](../screenshots/NmapScans/syn-scan-2.png)
+
+### Key Findings
+- **Metasploitable 2 (`172.30.1.21`):**
+  - **OS:** Linux 2.6.X
+  - **Notable Services:** `vsftpd 2.3.4` (FTP), `OpenSSH 4.7p1`, `Apache 2.2.8`, `Samba 3.X - 4.X`, `UnrealIRCd`, and an open `Metasploitable root shell` on port `1524`.
+- **Metasploitable 3 (`172.30.1.22`):**
+  - **OS:** Microsoft Windows Server 2008 R2 / Windows 7
+  - **Notable Services:** `Microsoft ftpd`, `Microsoft IIS 7.5`, `SMB` (port `445`), `MySQL 5.5.20`, `Oracle GlassFish 4.0`, and `Elasticsearch REST API 1.1.1` (port `9200`).
+
+### Explanation
+- **`-sS` (TCP SYN Scan):** Performs a fast, half-open stealth scan without completing the full TCP handshake.
+- **`-O` (OS Detection):** Identifies the operating system running on each target machine.
+- **`-Pn` (No Ping):** Skips host discovery and treats targets as online (useful when firewalls block ICMP ping requests).
+- **`-sV` (Version Detection):** Probes open ports to identify exact service names and version numbers.
+- **`172.30.1.21,22`:** Targets both `172.30.1.21` and `172.30.1.22` in a single command and saves all results to the Metasploit database.
