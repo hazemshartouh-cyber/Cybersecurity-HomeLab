@@ -38,3 +38,30 @@ nmap -sV -sC 172.30.1.21 -oN metasploitable2-nmap.txt
 
 ### Result
 - Full scan output: [Metasploitable 2 Nmap Scan](../screenshots/NmapScans/scans)
+
+
+---
+
+## 3. Nmap Enumeration via Metasploit (`db_nmap`)
+
+### Commands
+```bash
+msfconsole -q
+db_nmap 172.30.1.21
+```
+
+### Troubleshooting: `Database not connected`
+- **Issue:** Running `db_nmap` inside `msfconsole` returned `[-] Database not connected` because the PostgreSQL service was not running.
+- **Fix:** Exited Metasploit, started the PostgreSQL service, and verified the Metasploit database initialization:
+```bash
+sudo systemctl start postgresql
+sudo msfdb init
+```
+After restarting `msfconsole -q`, `db_nmap 172.30.1.21` ran successfully and discovered 23 open TCP ports on Metasploitable 2.
+
+### Result
+![Metasploit db_nmap Scan](../screenshots/NmapScans/dpnmap.png)
+
+### Explanation
+- **`msfconsole -q`**: Launches the Metasploit Framework console in quiet mode (hides the startup banner).
+- **`db_nmap 172.30.1.21`**: Runs an Nmap scan directly from Metasploit and automatically saves the discovered hosts, open ports, and services into the Metasploit database for easy tracking during exploitation.
