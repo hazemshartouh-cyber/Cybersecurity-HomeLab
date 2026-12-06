@@ -20,7 +20,7 @@ sudo msfconsole -q
 use auxiliary/scanner/smb/smb_version
 set RHOSTS 172.30.1.21,22
 run
-
+```
 ![SMB Version Scan](../screenshots/SMBScans/01-smb-version.png)
 ![MS17-010 Scan](../screenshots/SMBScans/02-ms17-010-scan.png)
 ![CeWL Wordlist](../screenshots/SMBScans/03-cewl-wordlist.png)
