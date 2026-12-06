@@ -34,6 +34,7 @@ All target machines are isolated on a VirtualBox **Internal Network** (`172.30.1
 | # | Topic | Target(s) | Status |
 | :--- | :--- | :--- | :--- |
 | 01 | [Network Enumeration (Nmap)](labs/01-nmap-enumeration.md) | Metasploitable 2 & 3 | Completed |
+| 02 | [SMB Enumeration, MS17-010 & Brute-Force](labs/02-smb-enumeration-bruteforce.md) | Metasploitable 3 (Linux & Windows) | Completed |
 
 ---
 
